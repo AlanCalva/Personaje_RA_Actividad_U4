@@ -14,22 +14,21 @@
     <style>
         body { margin: 0; overflow: hidden; font-family: 'Poppins', sans-serif; }
 
-        /* --- LIMPIEZA DE INTERFAZ POR DEFECTO --- */
-        /* Esto oculta el botón de lentes VR y textos extraños de A-Frame */
+        /* Ocultar botones VR/AR por defecto */
         .a-enter-vr-button, .a-enter-ar-button { display: none !important; }
 
-        /* --- ENCABEZADO (HEADER) --- */
+        /* HEADER */
         .ui-header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 60px; /* Altura fija para cubrir bien */
+            height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(10, 10, 20, 0.95); /* Fondo oscuro casi sólido para tapar textos traseros */
-            z-index: 9999; /* Muy alto para estar siempre encima */
+            background: rgba(10, 10, 20, 0.95);
+            z-index: 9999;
             color: #00fff2;
             font-family: 'Orbitron', sans-serif;
             font-size: 1.2rem;
@@ -38,7 +37,7 @@
             pointer-events: none;
         }
 
-        /* --- PIE DE PÁGINA (FOOTER) --- */
+        /* FOOTER */
         .ui-footer {
             position: fixed;
             bottom: 0;
@@ -58,7 +57,7 @@
             font-weight: bold;
         }
 
-        /* --- CONTENEDOR DE BOTONES --- */
+        /* CONTENEDOR BOTONES */
         .ui-controls {
             position: fixed;
             bottom: 60px;
@@ -69,14 +68,14 @@
             z-index: 9999;
             padding: 0 10px;
             box-sizing: border-box;
-            pointer-events: none; /* Permite tocar la pantalla en zonas vacías */
+            pointer-events: none;
         }
 
-        /* --- ESTILO DE LOS BOTONES --- */
+        /* BOTONES SIN MOVIMIENTO */
         .ar-btn {
-            pointer-events: auto; /* Reactiva el click en los botones */
-            background: rgba(30, 30, 40, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: auto;
+            background: rgba(30, 30, 40, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.25);
             border-radius: 12px;
             padding: 15px 20px;
             color: white;
@@ -85,23 +84,25 @@
             font-weight: bold;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             min-width: 90px;
-            /* Eliminé la transición de movimiento */
+
+            /* 🔥 ELIMINA CUALQUIER MOVIMIENTO */
+            position: relative;
+            top: 0 !important;
+            transform: none !important;
+            transition: none !important;
         }
 
-        /* Colores de borde */
+        /* Colores */
         .btn-idle { border-top: 3px solid #00ff88; }
         .btn-skill1 { border-top: 3px solid #00d4ff; }
         .btn-skill2 { border-top: 3px solid #ff007a; }
 
-        /* Estado ACTIVO (Click) - Solo cambia color, NO se mueve */
+        /* CLIC SIN MOVERSE */
         .ar-btn:active {
-            background: rgba(255, 255, 255, 0.2); /* Flash de luz al tocar */
+            background: rgba(255, 255, 255, 0.2);
             border-color: #ffffff;
+            transform: none !important;
         }
 
         .icon {
@@ -109,7 +110,6 @@
             margin-bottom: 5px;
             display: block;
         }
-
     </style>
 </head>
 
@@ -142,7 +142,7 @@
             <a-asset-item id="avatar-model" src="one_piece_bounty_rush_boa_hancock_new_world.glb"></a-asset-item>
         </a-assets>
 
-         <a-marker preset="hiro">
+        <a-marker preset="hiro">
             <a-entity 
                 id="personaje"
                 gltf-model="#avatar-model" 
@@ -154,12 +154,12 @@
         </a-marker>
 
         <a-entity camera></a-entity>
+
     </a-scene>
 
     <script>
         function cambiarAnimacion(nombre) {
             const personaje = document.querySelector('#personaje');
-            // Verificación simple
             if (personaje) {
                 personaje.setAttribute('animation-mixer', {
                     clip: nombre,
@@ -170,5 +170,6 @@
             }
         }
     </script>
+
 </body>
 </html>
