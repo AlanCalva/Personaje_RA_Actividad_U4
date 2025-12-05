@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AR Experience - Boa Hancock</title>
+    
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Poppins', sans-serif; }
+
+        /* --- LIMPIEZA DE INTERFAZ POR DEFECTO --- */
+        /* Esto oculta el botón de lentes VR y textos extraños de A-Frame */
+        .a-enter-vr-button, .a-enter-ar-button { display: none !important; }
+
+        /* --- ENCABEZADO (HEADER) --- */
+        .ui-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px; /* Altura fija para cubrir bien */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 20, 0.95); /* Fondo oscuro casi sólido para tapar textos traseros */
+            z-index: 9999; /* Muy alto para estar siempre encima */
+            color: #00fff2;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+
+        /* --- PIE DE PÁGINA (FOOTER) --- */
+        .ui-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px 0;
+            background: rgba(10, 10, 20, 0.95);
+            color: #aaa;
+            text-align: center;
+            font-size: 0.75rem;
+            z-index: 9999;
+            border-top: 1px solid #333;
+        }
+
+        .ui-footer span {
+            color: #ff007a;
+            font-weight: bold;
+        }
+
+        /* --- CONTENEDOR DE BOTONES --- */
+        .ui-controls {
+            position: fixed;
+            bottom: 60px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 9999;
+            padding: 0 10px;
+            box-sizing: border-box;
+            pointer-events: none; /* Permite tocar la pantalla en zonas vacías */
+        }
+
+        /* --- ESTILO DE LOS BOTONES --- */
+        .ar-btn {
+            pointer-events: auto; /* Reactiva el click en los botones */
+            background: rgba(30, 30, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 90px;
+            /* Eliminé la transición de movimiento */
+        }
+
+        /* Colores de borde */
+        .btn-idle { border-top: 3px solid #00ff88; }
+        .btn-skill1 { border-top: 3px solid #00d4ff; }
+        .btn-skill2 { border-top: 3px solid #ff007a; }
+
+        /* Estado ACTIVO (Click) - Solo cambia color, NO se mueve */
+        .ar-btn:active {
+            background: rgba(255, 255, 255, 0.2); /* Flash de luz al tocar */
+            border-color: #ffffff;
+        }
+
+        .icon {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="ui-header">REALIDAD AUMENTADA</div>
+
+    <div class="ui-controls">
+        <button class="ar-btn btn-idle" onclick="cambiarAnimacion('pl_boahancock_2yaf01_idle_a')">
+            <span class="icon">🛡️</span>
+            Guardia
+        </button>
+        <button class="ar-btn btn-skill1" onclick="cambiarAnimacion('pl_boahancock_2yaf01_skill_a')">
+            <span class="icon">🌪️😵‍💫</span>
+            Giro
+        </button>
+        <button class="ar-btn btn-skill2" onclick="cambiarAnimacion('pl_boahancock_2yaf01_skill_b')">
+            <span class="icon">🤸</span>
+            Salto
+        </button>
+    </div>
+
+    <div class="ui-footer">
+        Hecho por <span>Alan Calva ITICS 2025</span>
+    </div>
+
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" vr-mode-ui="enabled: false">
+        
+        <a-assets>
+            <a-asset-item id="avatar-model" src="one_piece_bounty_rush_boa_hancock_new_world.glb"></a-asset-item>
+        </a-assets>
+
+         <a-marker preset="hiro">
+            <a-entity 
+                id="personaje"
+                gltf-model="#avatar-model" 
+                scale="0.40 0.40 0.40"
+                rotation="-75 0 0" 
+                position="0 0 0"
+                animation-mixer="clip: pl_boahancock_2yaf01_idle_a; crossFadeDuration: 0.3; loop: repeat">
+            </a-entity>
+        </a-marker>
+
+        <a-entity camera></a-entity>
+    </a-scene>
+
+    <script>
+        function cambiarAnimacion(nombre) {
+            const personaje = document.querySelector('#personaje');
+            // Verificación simple
+            if (personaje) {
+                personaje.setAttribute('animation-mixer', {
+                    clip: nombre,
+                    loop: 'repeat',
+                    crossFadeDuration: 0.3,
+                    timeScale: 1 
+                });
+            }
+        }
+    </script>
+</body>
+</html>
